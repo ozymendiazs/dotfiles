@@ -1,0 +1,132 @@
+{
+    "layer": "top",
+    "position": "top",
+    "modules-left": ["custom/launcher", "niri/workspaces", "cpu", "temperature", "custom/gpu", "memory"],
+    "modules-center": ["clock"],
+    "modules-right": ["custom/music", "pulseaudio", "network", "custom/ventmode", "backlight", "battery", "niri/language", "tray", "custom/lock"],
+
+    "niri/workspaces": {
+         "format": "{icon}",
+         "format-icons": {
+             "default": ""
+         }
+    },
+
+    "tray": {
+        "icon-size": 21,
+        "spacing": 10
+    },
+
+    "custom/launcher":{
+        "format": " ",
+        "tooltip": false,
+        "on-click": "rofi -show drun -config ~/.config/rofi/sway.rasi"
+    },
+
+    "custom/music": {
+        "format": "  {}",
+        "escape": true,
+        "interval": 5,
+        "tooltip": false,
+        "exec": "playerctl metadata --format='{{ title }}'",
+        "on-click": "playerctl play-pause",
+        "max-length": 50
+    },
+
+    "clock": {
+        "interval": 1,
+        "timezone": "Europe/Paris",
+        "tooltip-format": "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>",
+        "format-alt": "  {:%d/%m/%Y}",
+        "format": "  {:%H:%M:%S}"
+    },
+
+    // --- NOUVEAU : Température CPU ---
+    "temperature": {
+       // "hwmon-path": "/sys/class/hwmon/hwmon4/temp1_input", // Décommentez et adaptez si ça ne marche pas tout seul
+        "critical-threshold": 80,
+        "format": "{temperatureC}°C ",
+        "format-critical": "{temperatureC}°C ",
+        "tooltip": false
+    },
+
+    // --- NOUVEAU : Température GPU (Nvidia) ---
+    "custom/gpu": {
+        "exec": "nvidia-smi --query-gpu=temperature.gpu --format=csv,noheader,nounits",
+        "format": "{}°C ",
+        "interval": 5,
+        "tooltip": false
+    },
+
+    "backlight": {
+        // "device": "amdgpu_bl1", // Je l'ai commenté pour laisser l'auto-détection
+        "format": "{icon} {percent}%",
+        "format-alt": "{icon}",
+        "tooltip": false,
+        "format-icons": ["", "", "", "", "", "", "", "", ""]
+    },
+
+    "battery": {
+        "interval": 30,
+        "states": {
+            "warning": 20,
+            "critical": 10
+        },
+        "format": "{icon} {capacity}%",
+        "format-charging": "󰂄 {capacity}%",
+        "format-plugged": " {capacity}%",
+        "format-alt": "{icon}",
+        "format-icons": ["󰂎", "󰁺", "󰁻", "󰁼", "󰁽", "󰁾", "󰁿", "󰂀", "󰂁", "󰂂", "󰁹"]
+    },
+
+    "pulseaudio": {
+        "format": "{icon} {volume}%",
+        "format-muted": " ",
+        "format-icons": {
+            "default": ["", "", ""]
+        },
+        "on-click": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
+        "on-click-right": "pavucontrol"
+    },
+
+    "custom/ventmode": {
+        "exec": "~/.config/waybar/script/fan_profile.sh",
+        "interval": 2,
+        "format": "{}", 
+        "on-click": "asusctl profile next && notify-send -t 1000 'Ventilation' \"Changement de profil...\"",
+        "tooltip": false
+    },
+
+    "cpu": {
+        "interval": 5,
+        "format": "{usage}% "
+    },
+
+    "memory": {
+        "interval": 10,
+        "format": "{percentage}% ",
+        "format-alt": "{used:0.1f}G/{total:0.1f}G ",
+        "tooltip-format": "{used:0.1f}GiB used / {total:0.1f}GiB total"
+    },
+
+    "custom/lock": {
+        "tooltip": false,
+        "on-click": "hyprlock &",
+        "format": " "
+    },
+
+    "niri/language": {
+        "format": "  {short}"
+    },
+
+    "network": {
+        // J'ai retiré "interface" pour qu'il détecte tout seul le Wifi ou l'Ethernet
+        "format": "{ifname}",
+        "format-disconnected": "",
+        "format-wifi": " ",
+        "format-alt": "  {essid}",
+        "tooltip-format": "{signalStrength}%",
+        "tooltip-format-wifi": "{essid} {signalStrength}%",
+        "tooltip-format-disconnected": "No Connection"
+    }
+}

@@ -1,0 +1,407 @@
+* {
+    border: none;
+    border-radius: 10px; /* Ajout de 'px' ici */
+    font-family: "JetbrainsMono Nerd Font";
+    font-size: 15px;
+    min-height: 10px;
+}
+
+window#waybar {
+    background: transparent;
+}
+
+#network {
+    margin-top: 10px;
+    margin-left: 8px;
+    padding-left: 10px;
+    padding-right: 10px;
+    margin-bottom: 0px;
+    border-radius: 10px;
+    transition: none;
+    background: #292c3c;
+    color: #6c8be0;
+    border-bottom: 3px solid #6c8be0; /* Simplification */
+    transition: 0.3s;
+}
+
+#network:hover {
+    color: #292c3c; /* Changé pour que le texte reste lisible sur fond bleu */
+    background: #6c8be0;
+}
+
+#cava {
+    margin-top: 10px;
+    margin-left: 8px;
+    padding-left: 10px;
+    padding-right: 10px;
+    margin-bottom: 0px;
+    border-radius: 10px;
+    transition: none;
+    background: #292c3c;
+    color: #6c8be0;
+    border-bottom: 3px solid #6c8be0;
+    transition: 0.3s;
+}
+
+#cava:hover {
+    color: #292c3c;
+    background: #6c8be0;
+}
+
+#battery {
+    margin-top: 10px;
+    margin-left: 8px;
+    padding-left: 10px;
+    padding-right: 10px;
+    margin-bottom: 0px;
+    border-radius: 10px;
+    transition: none;
+    background: #292c3c;
+    color: #6c8be0;
+    border-bottom: 3px solid #6c8be0;
+    transition: 0.3s;
+}
+
+#battery:hover {
+    color: #292c3c;
+    background: #6c8be0;
+}
+
+#custom-ventmode {
+    margin-top: 10px;
+    margin-left: 8px;
+    padding-left: 10px;
+    padding-right: 10px;
+    margin-bottom: 0px;
+    border-radius: 10px;
+    transition: none;
+    background: #292c3c;
+    color: #6c8be0;
+    border-bottom: 3px solid #6c8be0;
+    transition: 0.3s;
+}
+
+#custom-ventmode:hover {
+    color: #292c3c;
+    background: #6c8be0;
+}
+
+#custom-music {
+    margin-top: 10px;
+    margin-left: 8px;
+    padding-left: 10px;
+    padding-right: 10px;
+    margin-bottom: 0px;
+    border-radius: 10px;
+    transition: none;
+    background: #292c3c;
+    color: #6c8be0;
+    border-bottom: 3px solid #6c8be0;
+    transition: 0.3s;
+}
+
+#custom-music:hover {
+    color: #292c3c;
+    background: #6c8be0;
+}
+
+#backlight {
+    margin-top: 10px;
+    margin-left: 8px;
+    padding-left: 10px;
+    padding-right: 10px;
+    margin-bottom: 0px;
+    border-radius: 10px;
+    transition: none;
+    background: #292c3c;
+    color: #6c8be0;
+    border-bottom: 3px solid #6c8be0;
+    transition: 0.3s;
+}
+
+#backlight:hover {
+    color: #292c3c;
+    background: #6c8be0;
+}
+
+#language {
+    margin-top: 10px;
+    margin-left: 8px;
+    padding-left: 10px;
+    padding-right: 10px;
+    margin-bottom: 0px;
+    border-radius: 10px;
+    transition: none;
+    background: #292c3c;
+    color: #6c8be0;
+    border-bottom: 3px solid #6c8be0;
+    transition: 0.3s;
+}
+
+#language:hover {
+    color: #292c3c;
+    background: #6c8be0;
+}
+
+#pulseaudio {
+    margin-top: 10px;
+    margin-left: 8px;
+    padding-left: 10px;
+    padding-right: 10px;
+    margin-bottom: 0px;
+    border-radius: 10px;
+    transition: none;
+    background: #292c3c;
+    color: #6c8be0;
+    padding: 8px;
+    border-bottom: 3px solid #6c8be0;
+    transition: 0.3s;
+}
+
+#pulseaudio:hover {
+    color: #292c3c;
+    background: #6c8be0;
+}
+
+#pulseaudio.muted {
+    color: #f38ba8;
+    background: #292c3c;
+    border-bottom: 3px solid #f38ba8;
+    transition: 0.3s;
+}
+
+#pulseaudio.muted:hover {
+    background: #f38ba8;
+    color: #292c3c;
+}
+
+#clock {
+    margin-top: 10px;
+    margin-left: 8px;
+    padding-left: 10px;
+    padding-right: 10px;
+    margin-bottom: 0px;
+    border-radius: 10px;
+    transition: none;
+    background: #292c3c;
+    color: #6c8be0;
+    border-bottom: 3px solid #6c8be0;
+    transition: 0.3s;
+}
+
+#clock:hover {
+    color: #292c3c;
+    background: #6c8be0;
+}
+
+#disk {
+    margin-top: 10px;
+    margin-left: 8px;
+    padding-left: 10px;
+    padding-right: 10px;
+    margin-bottom: 0px;
+    border-radius: 10px;
+    transition: none;
+    background: #292c3c;
+    color: #6c8be0;
+    border-bottom: 3px solid #6c8be0;
+    transition: 0.3s;
+}
+
+#disk:hover {
+    color: #292c3c;
+    background: #6c8be0;
+}
+
+#privacy {
+    margin-top: 10px;
+    margin-left: 8px;
+    padding-left: 10px;
+    padding-right: 10px;
+    margin-bottom: 0px;
+    border-radius: 10px;
+    transition: none;
+    background: #292c3c;
+    color: #6c8be0;
+    border-bottom: 3px solid #6c8be0;
+    transition: 0.3s;
+}
+
+#idle_inhibitor {
+    margin-top: 10px;
+    margin-left: 8px;
+    padding-left: 15px;
+    padding-right: 15px;
+    margin-bottom: 0px;
+    border-radius: 10px;
+    transition: none;
+    background: #292c3c;
+    color: #6c8be0;
+    border-bottom: 3px solid #6c8be0;
+    transition: 0.3s;
+}
+
+#idle_inhibitor.activated {
+    color: #292c3c;
+    background: #6c8be0;
+}
+
+/* ERROR FIX: Added missing semicolons below */
+#idle_inhibitor.activated:hover {
+    color: #292c3c;
+    background: #6c8be0;
+    border-color: #6c8be0;
+}
+
+#idle_inhibitor.deactivated {
+    color: #6c8be0;
+}
+
+#idle_inhibitor.deactivated:hover {
+    color: #292c3c;
+    background: #6c8be0;
+}
+
+#memory {
+    margin-top: 10px;
+    margin-left: 8px;
+    padding-left: 10px;
+    margin-bottom: 0px;
+    padding-right: 10px;
+    border-radius: 10px;
+    transition: none;
+    background: #292c3c;
+    color: #6c8be0;
+    border-bottom: 3px solid #6c8be0;
+    transition: 0.3s;
+}
+
+#memory:hover {
+    color: #292c3c;
+    background: #6c8be0;
+}
+
+#cpu {
+    margin-top: 10px;
+    margin-left: 8px;
+    padding-left: 10px;
+    margin-bottom: 0px;
+    padding-right: 10px;
+    border-radius: 10px;
+    transition: none;
+    background: #292c3c;
+    color: #6c8be0;
+    border-bottom: 3px solid #6c8be0;
+    transition: 0.3s;
+}
+
+#cpu:hover {
+    color: #292c3c;
+    background: #6c8be0;
+}
+
+#custom-launcher {
+    font-size: 20px;
+    margin-top: 10px;
+    margin-left: 17px;
+    padding-left: 10px;
+    padding-right: 5px;
+    border-radius: 10px;
+    transition: none;
+    color: #6c8be0;
+    background: #292c3c;
+    transition: 0.3s;
+    border-bottom: 3px solid #6c8be0;
+}
+
+#custom-launcher:hover {
+    color: #292c3c;
+    background: #6c8be0;
+}
+
+#network.disconnected {
+    color: #f38ba8;
+    background: #292c3c;
+    border-bottom: 3px solid #f38ba8;
+}
+
+#network.disconnected:hover {
+    color: #292c3c;
+    background: #6c8be0;
+}
+
+#custom-lock {
+    font-size: 15px;
+    margin-top: 10px;
+    margin-left: 8px;
+    margin-right: 17px;
+    padding-left: 10px;
+    padding-right: 5px;
+    margin-bottom: 0px;
+    border-radius: 10px;
+    transition: none;
+    background: #292c3c;
+    color: #6c8be0;
+    border-bottom: 3px solid #6c8be0;
+    transition: 0.3s;
+}
+
+/* ERROR FIX: Added missing semicolon below */
+#custom-lock:hover {
+    color: #292c3c;
+    background: #6c8be0;
+    border-color: #6c8be0;
+}
+
+#workspaces {
+    margin-top: 10px;
+    margin-left: 8px;
+    padding-right: 4px;
+    background: #292c3c;
+    border-bottom: 3px solid #6c8be0;
+    color: #6c8be0;
+    transition: 0.3s;
+}
+
+#workspaces button {
+    color: #6c8be0;
+    transition: 0.3s;
+}
+
+#workspaces button:hover {
+    background: transparent;
+    color: transparent;
+}
+
+#workspaces button.active {
+    color: #6c8be0;
+    transition: 0.3s;
+}
+
+#tray {
+    margin-top: 10px;
+    margin-left: 8px;
+    padding-left: 10px;
+    padding-right: 10px;
+    margin-bottom: 0px;
+    border-radius: 10px;
+    transition: none;
+    background: #292c3c;
+    color: #6c8be0;
+    border-bottom: 3px solid #6c8be0;
+    transition: 0.3s;
+}
+
+#tray menu {
+    margin-top: 10px;
+    margin-left: 8px;
+    padding-left: 10px;
+    padding-right: 10px;
+    margin-bottom: 0px;
+    border-radius: 10px;
+    transition: none;
+    background: #292c3c;
+    color: #6c8be0;
+    border-bottom: 3px solid #6c8be0;
+    transition: 0.3s;
+}
